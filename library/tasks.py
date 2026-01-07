@@ -23,8 +23,8 @@ def send_loan_notification(loan_id):
 @shared_task
 def check_overdue_loans():
     overdue_loans = Loan.objects.filter(
-        due_date_of_loan = timezone.now(), is_returned=False
-    ).select_related("book", "member_user")
+        due_date__lt=timezone.now().date(), is_returned=False
+    ).select_related("book", "member__user")
 
     for loan in overdue_loans :
         user = loan.member.user

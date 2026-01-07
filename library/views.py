@@ -52,8 +52,8 @@ class MemberViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=["get"], serializer_class=ActiveLoansMemberSerializer)
     def top_active(self, request, **kwargs):
         members = Member.objects.top_active()
-        serializers= self.get_serializer(members, many=True)
-        return Response(serializer.data)
+        serializers = self.get_serializer(members, many=True)
+        return Response(serializers.data)
 
 class LoanViewSet(viewsets.ModelViewSet):
     queryset = Loan.objects.all()

@@ -48,25 +48,26 @@ class LoanSerializer(serializers.ModelSerializer):
 
 
 class ExtendLoanSerializer(LoanSerializer):
-    additional_days = serializers.IntegerField(min_value=q, write_only=True)
+    additional_days = serializers.IntegerField(min_value=1, write_only=True)
 
     class Meta:
         model = Loan
         fields = ['id', 'book', 'book_id', 'member', 'member_id', 'loan_date', 'return_date', 'is_returned', 'additional_days']
 
-    def validated_additional_days(Self, additional_days):
+    def validate_additional_days(self, additional_days):
         if self.instance.is_overdue:
             raise serializers.ValidationError("the Loan is overdue")
         return additional_days
 
     def update(self, instance, validated_data):
-        return instance.extend_due_date(validated_data["additional_days"])
+        instance.extend_due_date(validated_data["additional_days"])
+        return instance
         
-classes ActiveLoansMemberSerializer(MemberSerializer):
-    active_loans - serializers.IntegerField(read_only=True)
+class ActiveLoansMemberSerializer(MemberSerializer):
+    active_loans = serializers.IntegerField(read_only=True)
     username = serializers.CharField(read_only=True, source="user.username")
-    email = serializers.CharField(read_only=True, source="user.email")       
+    email = serializers.CharField(read_only=True, source="user.email")
 
     class Meta(MemberSerializer.Meta):
-        fields = ['id', 'username', 'email', 'active_loan']
+        fields = ['id', 'username', 'email', 'active_loans']
 
