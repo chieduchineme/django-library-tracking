@@ -1,5 +1,5 @@
 from django.test import TestCase, override_settings
-from unit.test_mock import patch
+from unittest.mock import patch
 from django.utils import timezone
 from rest_framework.test import APIClient
 from .models import Loan, Book, Member, User, Author
@@ -9,9 +9,9 @@ class LibraryTrackingTests(TestCase):
     def setUp(self):
         self.client = APIClient
         self.author = Author.objects.create(first_name="dika", last_name="Chiedu")
-        self.member = User.objects.create(user_name="Chiedu")
+        self.user = User.objects.create(username="Chiedu")
         self.book = Book.objects.create(title="Test Book", author=self.author, isbn='fake_isbn')
-        self.member = Member.objects.create(user=self.member)
+        self.member = Member.objects.create(user=self.user)
 
         self.overdue_loan = Loan.objects.create(
             book=self.book,

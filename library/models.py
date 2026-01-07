@@ -56,3 +56,7 @@ class Loan(models.Model):
     @property
     def is_overdue(self):
         return self.due_date < timezone.now().date()
+
+    def extend_due_date(self, additional_days):
+        self.due_date += timedelta(days=additional_days)
+        self.save()
